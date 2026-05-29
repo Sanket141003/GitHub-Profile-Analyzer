@@ -8,6 +8,12 @@ A backend service that analyzes GitHub user profiles using the GitHub public API
 - GitHub REST API
 - Deployed on Railway
 
+## Live API
+
+**Base URL:** `https://github-profile-analyzer-production-15fd.up.railway.app`
+
+**GitHub Repo:** `https://github.com/Sanket141003/GitHub-Profile-Analyzer`
+
 ---
 
 ## API Endpoints
