@@ -5,16 +5,21 @@ let pool;
 
 function getPool() {
   if (!pool) {
-    pool = mysql.createPool({
-      host: process.env.DB_HOST || 'localhost',
-      port: parseInt(process.env.DB_PORT || '3306', 10),
-      user: process.env.DB_USER || 'root',
-      password: process.env.DB_PASSWORD || '',
-      database: process.env.DB_NAME || 'github_analyzer',
-      waitForConnections: true,
-      connectionLimit: 10,
-      queueLimit: 0,
-    });
+    // Railway provides MYSQL_URL as a full connection string
+    if (process.env.MYSQL_URL) {
+      pool = mysql.createPool(process.env.MYSQL_URL);
+    } else {
+      pool = mysql.createPool({
+        host: process.env.DB_HOST || 'localhost',
+        port: parseInt(process.env.DB_PORT || '3306', 10),
+        user: process.env.DB_USER || 'root',
+        password: process.env.DB_PASSWORD || '',
+        database: process.env.DB_NAME || 'github_analyzer',
+        waitForConnections: true,
+        connectionLimit: 10,
+        queueLimit: 0,
+      });
+    }
   }
   return pool;
 }
